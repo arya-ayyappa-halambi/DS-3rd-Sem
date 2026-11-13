@@ -71,6 +71,28 @@ Node* insertAtPosition(Node* start, int pos, int val) {
     return start;
 }
 
+Node* insertLeftOfValue(Node* start, int target, int val) {
+    if (start == NULL) {
+        printf("List is empty!\n");
+        return NULL;
+    }
+    if (start->data == target) {
+        return insertFront(start, val);
+    }
+    Node* curr = start;
+    while (curr->link != start && curr->link->data != target) {
+        curr = curr->link;
+    }
+    if (curr->link == start) {
+        printf("Target value %d not found!\n", target);
+        return start;
+    }
+    Node* newnode = createNode(val);
+    newnode->link = curr->link;
+    curr->link = newnode;
+    return start;
+}
+
 Node* deleteFront(Node* start) {
     if (start == NULL) {
         printf("List is empty!\n");
@@ -140,6 +162,29 @@ Node* deleteAtPosition(Node* start, int pos) {
     return start;
 }
 
+Node* deleteByValue(Node* start, int val) {
+    if (start == NULL) {
+        printf("List is empty!\n");
+        return NULL;
+    }
+    if (start->data == val) {
+        return deleteFront(start);
+    }
+    Node* curr = start;
+    while (curr->link != start && curr->link->data != val) {
+        curr = curr->link;
+    }
+    if (curr->link == start) {
+        printf("Value %d not found!\n", val);
+        return start;
+    }
+    Node* target = curr->link;
+    printf("Deleted: %d\n", target->data);
+    curr->link = target->link;
+    free(target);
+    return start;
+}
+
 Node* reverseList(Node* start) {
     if (start == NULL || start->link == start) {
         return start;
@@ -175,19 +220,21 @@ void display(Node* start) {
 
 int main() {
     Node* start = NULL;
-    int choice, val, pos;
+    int choice, val, pos, target;
 
     while (1) {
         printf("\n--- CIRCULAR SINGLY LINKED LIST MENU ---\n");
         printf("1. Insert Front\n");
         printf("2. Insert End\n");
         printf("3. Insert at Position\n");
-        printf("4. Delete Front\n");
-        printf("5. Delete End\n");
-        printf("6. Delete at Position\n");
-        printf("7. Reverse List\n");
-        printf("8. Display\n");
-        printf("9. Exit\n");
+        printf("4. Insert Left of a Value\n");
+        printf("5. Delete Front\n");
+        printf("6. Delete End\n");
+        printf("7. Delete at Position\n");
+        printf("8. Delete by Value\n");
+        printf("9. Reverse List\n");
+        printf("10. Display\n");
+        printf("11. Exit\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
 
@@ -210,24 +257,36 @@ int main() {
                 start = insertAtPosition(start, pos, val);
                 break;
             case 4:
-                start = deleteFront(start);
+                printf("Enter target value: ");
+                scanf("%d", &target);
+                printf("Enter new value to insert left: ");
+                scanf("%d", &val);
+                start = insertLeftOfValue(start, target, val);
                 break;
             case 5:
-                start = deleteEnd(start);
+                start = deleteFront(start);
                 break;
             case 6:
+                start = deleteEnd(start);
+                break;
+            case 7:
                 printf("Enter position: ");
                 scanf("%d", &pos);
                 start = deleteAtPosition(start, pos);
                 break;
-            case 7:
+            case 8:
+                printf("Enter value to delete: ");
+                scanf("%d", &val);
+                start = deleteByValue(start, val);
+                break;
+            case 9:
                 start = reverseList(start);
                 printf("Circular List Reversed.\n");
                 break;
-            case 8:
+            case 10:
                 display(start);
                 break;
-            case 9:
+            case 11:
                 exit(0);
             default:
                 printf("Invalid choice!\n");

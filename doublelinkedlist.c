@@ -294,7 +294,7 @@ int main() {
             case 5:
                 printf("Enter target value: ");
                 scanf("%d", &target);
-                printf("Enter new value: ");
+                printf("Enter new value to insert left: ");
                 scanf("%d", &val);
                 start = insertLeftOfValue(start, target, val);
                 break;
